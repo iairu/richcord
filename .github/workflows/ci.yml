@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, tmp/upstream-ci-check ]
   pull_request:
 
 jobs:
@@ -25,6 +25,18 @@ jobs:
       # file and template.json). A missing key makes this step fail.
       - name: Run Tests
         run: dotnet run --project Tests -c Release
+      - name: TEMP screenshot
+        if: always()
+        shell: pwsh
+        run: |
+          $env:HK_SHOT = "1"
+          dotnet run --project Tests -c Release
+      - name: TEMP upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotkey-shots
+          path: shots/
 
       # Verifies that every relative link in the tracked Markdown docs points to a
       # file that exists in the repo. Links to gitignored local-only files (e.g.

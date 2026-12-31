@@ -97,6 +97,8 @@ namespace Tests
         [STAThread]
         private static int Main()
         {
+            if (Environment.GetEnvironmentVariable("HK_SHOT") == "1") { Shot.Run(); return 0; }
+
             return Run();
         }
 
